@@ -1,0 +1,318 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+@import "leaflet/dist/leaflet.css";
+
+@theme {
+  /* City of Edmonton (edmonton.ca) font hierarchy: Prelo headings + Open Sans body */
+  --font-display: "Prelo", "Plus Jakarta Sans", "Open Sans", Helvetica, Arial, Verdana, sans-serif;
+  --font-sans: "Open Sans", Calibri, Arial, Verdana, sans-serif;
+  --font-serif: "Prelo", "Plus Jakarta Sans", "Open Sans", Helvetica, Arial, Verdana, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    font-size: 16px;
+    line-height: 1.45;
+    text-align: left;
+    /* WCAG 2.2 SC 2.4.11 Focus Not Obscured by sticky header or mobile bottom bar */
+    scroll-padding-top: 6.5rem;
+    scroll-padding-bottom: 5.5rem;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    font-size: 1rem;
+    line-height: 1.45;
+    color: #0e2730;
+    background-color: #f4f2f1;
+    -webkit-font-smoothing: antialiased;
+    text-align: left;
+    overflow-x: hidden;
+  }
+
+  .dark body {
+    color: #f4f2f1;
+    background-color: #0e2730;
+  }
+
+  /* Edmonton.ca (coe_edmontonca) Heading Hierarchy: Prelo 700, tight line-height, progressive scale */
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: var(--font-display);
+    font-weight: 700;
+    letter-spacing: -0.015em;
+    line-height: 1.2;
+    text-align: left;
+    margin-top: 0;
+  }
+
+  h1 {
+    font-size: 2.25rem;
+    line-height: 1.1;
+  }
+
+  h2 {
+    font-size: 1.6rem;
+    line-height: 1.2;
+  }
+
+  h3 {
+    font-size: 1.35rem;
+    line-height: 1.2;
+  }
+
+  h4 {
+    font-size: 1.2rem;
+    line-height: 1.2;
+  }
+
+  h5 {
+    font-size: 1.1rem;
+    line-height: 1.2;
+  }
+
+  h6 {
+    font-size: 1rem;
+    line-height: 1.2;
+  }
+
+  /* WCAG 2.2 SC 2.4.11 & 2.4.13 Unmistakable Focus Appearance (3px Process Blue #0081BC + 2px offset) */
+  button:focus-visible,
+  a:focus-visible,
+  select:focus-visible,
+  input:focus-visible,
+  [tabindex]:focus-visible {
+    outline: 3px solid #0081bc !important;
+    outline-offset: 2px !important;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Municipal GIS Leaflet overrides for both Light and Dark themes */
+.leaflet-container {
+  font-family: var(--font-sans);
+  background-color: #eceff0;
+}
+
+.dark .leaflet-container {
+  background-color: #0e2730;
+}
+
+.leaflet-control-zoom {
+  border: 1px solid #c7d0d4 !important;
+  box-shadow: 0 1px 2px rgba(14, 39, 48, 0.1) !important;
+  border-radius: 6px !important;
+  overflow: hidden;
+}
+
+.dark .leaflet-control-zoom {
+  border-color: #1f4480 !important;
+}
+
+.leaflet-control-zoom a {
+  color: #0e2730 !important;
+  background-color: #ffffff !important;
+  border-bottom: 1px solid #dde3e6 !important;
+  width: 36px !important;
+  height: 36px !important;
+  line-height: 34px !important;
+  font-size: 16px !important;
+}
+
+.leaflet-control-zoom a:hover {
+  background-color: #f4f2f1 !important;
+}
+
+.dark .leaflet-control-zoom a {
+  color: #f4f2f1 !important;
+  background-color: #193a5a !important;
+  border-bottom-color: #1f4480 !important;
+}
+
+.dark .leaflet-control-zoom a:hover {
+  background-color: #005087 !important;
+}
+
+.leaflet-popup-content-wrapper {
+  border-radius: 8px !important;
+  border: 1px solid #c7d0d4 !important;
+  box-shadow: 0 4px 12px rgba(14, 39, 48, 0.14) !important;
+  padding: 0 !important;
+}
+
+.dark .leaflet-popup-content-wrapper {
+  background-color: #193a5a !important;
+  color: #f4f2f1 !important;
+  border-color: #1f4480 !important;
+}
+
+.dark .leaflet-popup-tip {
+  background-color: #193a5a !important;
+}
+
+.leaflet-popup-content {
+  margin: 12px 14px !important;
+  line-height: 1.5 !important;
+}
+
+.leaflet-tooltip.curb-tooltip {
+  background-color: #193a5a;
+  color: #ffffff;
+  border: 1px solid #0081bc;
+  border-radius: 6px;
+  padding: 8px 12px;
+  font-size: 12px;
+  box-shadow: 0 4px 12px rgba(14, 39, 48, 0.28);
+}
+
+.leaflet-tooltip.curb-tooltip::before {
+  display: none;
+}
+
+/* Custom Hero Car #1 range slider thumb matching the overhead Rényi Curb illustration */
+.hero-car-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 30px;
+  background: transparent;
+}
+
+.hero-car-slider::-webkit-slider-runnable-track {
+  height: 10px;
+  border-radius: 9999px;
+  background: linear-gradient(180deg, #374351 0%, #2e3742 100%);
+  border: 1px solid #839899;
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.35);
+}
+
+.dark .hero-car-slider::-webkit-slider-runnable-track {
+  background: linear-gradient(180deg, #1b2838 0%, #0e2730 100%);
+  border-color: #1f4480;
+}
+
+.hero-car-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 40px;
+  height: 24px;
+  margin-top: -12px;
+  border: none;
+  border-radius: 6px;
+  background-color: transparent;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 24'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0%25' stop-color='%2356CCF2'/%3E%3Cstop offset='45%25' stop-color='%230081BC'/%3E%3Cstop offset='100%25' stop-color='%23005087'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M2.8 17.6 L3.2 12.2 L6.0 11.4 L10.6 5.8 L23.6 5.8 L28.6 11.2 L35.8 12.6 L37.4 15.2 L37.0 17.8 L3.0 17.8 Z' fill='none' stroke='%23FBBF24' stroke-width='2.6' stroke-linejoin='round'/%3E%3Cpath d='M2.8 17.6 L3.2 12.2 L6.0 11.4 L10.6 5.8 L23.6 5.8 L28.6 11.2 L35.8 12.6 L37.4 15.2 L37.0 17.8 L3.0 17.8 Z' fill='url(%23g)' stroke='%23062B49' stroke-width='1' stroke-linejoin='round'/%3E%3Cpath d='M8.0 11.1 L11.4 7.1 L16.4 7.1 L16.4 11.1 Z' fill='%2316293B'/%3E%3Cpath d='M17.8 7.1 L22.8 7.1 L26.8 11.1 L17.8 11.1 Z' fill='%2316293B'/%3E%3Crect x='34.8' y='13.2' width='2.0' height='2.0' rx='0.6' fill='%23FEF08A'/%3E%3Crect x='3.3' y='12.8' width='1.5' height='2.2' rx='0.5' fill='%23EF4444'/%3E%3Ccircle cx='10.5' cy='18.2' r='3.6' fill='%23141B24' stroke='%23062B49' stroke-width='0.6'/%3E%3Ccircle cx='10.5' cy='18.2' r='1.7' fill='%23CBD5E1'/%3E%3Ccircle cx='10.5' cy='18.2' r='0.7' fill='%230081BC'/%3E%3Ccircle cx='28.8' cy='18.2' r='3.6' fill='%23141B24' stroke='%23062B49' stroke-width='0.6'/%3E%3Ccircle cx='28.8' cy='18.2' r='1.7' fill='%23CBD5E1'/%3E%3Ccircle cx='28.8' cy='18.2' r='0.7' fill='%230081BC'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: contain;
+  cursor: grab;
+  filter: drop-shadow(0 2px 3px rgba(6, 43, 73, 0.5));
+  transition: transform 150ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.hero-car-slider:hover::-webkit-slider-thumb {
+  transform: scale(1.06);
+}
+
+.hero-car-slider:active::-webkit-slider-thumb {
+  cursor: grabbing;
+  transform: scale(1.02);
+}
+
+.hero-car-slider::-moz-range-track {
+  height: 10px;
+  border-radius: 9999px;
+  background: linear-gradient(180deg, #374351 0%, #2e3742 100%);
+  border: 1px solid #839899;
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.35);
+}
+
+.dark .hero-car-slider::-moz-range-track {
+  background: linear-gradient(180deg, #1b2838 0%, #0e2730 100%);
+  border-color: #1f4480;
+}
+
+.hero-car-slider::-moz-range-thumb {
+  width: 40px;
+  height: 24px;
+  border: none;
+  border-radius: 6px;
+  background-color: transparent;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 24'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0%25' stop-color='%2356CCF2'/%3E%3Cstop offset='45%25' stop-color='%230081BC'/%3E%3Cstop offset='100%25' stop-color='%23005087'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M2.8 17.6 L3.2 12.2 L6.0 11.4 L10.6 5.8 L23.6 5.8 L28.6 11.2 L35.8 12.6 L37.4 15.2 L37.0 17.8 L3.0 17.8 Z' fill='none' stroke='%23FBBF24' stroke-width='2.6' stroke-linejoin='round'/%3E%3Cpath d='M2.8 17.6 L3.2 12.2 L6.0 11.4 L10.6 5.8 L23.6 5.8 L28.6 11.2 L35.8 12.6 L37.4 15.2 L37.0 17.8 L3.0 17.8 Z' fill='url(%23g)' stroke='%23062B49' stroke-width='1' stroke-linejoin='round'/%3E%3Cpath d='M8.0 11.1 L11.4 7.1 L16.4 7.1 L16.4 11.1 Z' fill='%2316293B'/%3E%3Cpath d='M17.8 7.1 L22.8 7.1 L26.8 11.1 L17.8 11.1 Z' fill='%2316293B'/%3E%3Crect x='34.8' y='13.2' width='2.0' height='2.0' rx='0.6' fill='%23FEF08A'/%3E%3Crect x='3.3' y='12.8' width='1.5' height='2.2' rx='0.5' fill='%23EF4444'/%3E%3Ccircle cx='10.5' cy='18.2' r='3.6' fill='%23141B24' stroke='%23062B49' stroke-width='0.6'/%3E%3Ccircle cx='10.5' cy='18.2' r='1.7' fill='%23CBD5E1'/%3E%3Ccircle cx='10.5' cy='18.2' r='0.7' fill='%230081BC'/%3E%3Ccircle cx='28.8' cy='18.2' r='3.6' fill='%23141B24' stroke='%23062B49' stroke-width='0.6'/%3E%3Ccircle cx='28.8' cy='18.2' r='1.7' fill='%23CBD5E1'/%3E%3Ccircle cx='28.8' cy='18.2' r='0.7' fill='%230081BC'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: contain;
+  cursor: grab;
+  filter: drop-shadow(0 2px 3px rgba(6, 43, 73, 0.5));
+}
+
+/* Print-isolated 1-page Council / Planner Neighbourhood Parking Briefing */
+@media print {
+  body.printing-parking-brief header,
+  body.printing-parking-brief main#main-workspace,
+  body.printing-parking-brief footer,
+  body.printing-parking-brief nav,
+  body.printing-parking-brief .parking-brief-no-print {
+    display: none !important;
+  }
+
+  body.printing-parking-brief {
+    background: #ffffff !important;
+    color: #0e2730 !important;
+    overflow: visible !important;
+  }
+
+  body.printing-parking-brief #parking-demand-brief-print-root {
+    position: static !important;
+    inset: auto !important;
+    background: transparent !important;
+    padding: 0 !important;
+    display: block !important;
+  }
+
+  body.printing-parking-brief .parking-brief-dialog {
+    max-width: 100% !important;
+    max-height: none !important;
+    box-shadow: none !important;
+    border: 1px solid #c7d0d4 !important;
+    background: #ffffff !important;
+    color: #0e2730 !important;
+  }
+
+  body.printing-parking-brief .parking-brief-scroll {
+    max-height: none !important;
+    overflow: visible !important;
+    font-size: 11px !important;
+    line-height: 1.35 !important;
+  }
+
+  body.printing-methodology-guide header,
+  body.printing-methodology-guide footer,
+  body.printing-methodology-guide nav,
+  body.printing-methodology-guide .methodology-no-print {
+    display: none !important;
+  }
+
+  body.printing-methodology-guide,
+  body.printing-methodology-guide #methodology-guide-print-root {
+    background: #ffffff !important;
+    color: #0e2730 !important;
+    overflow: visible !important;
+  }
+
+  body.printing-methodology-guide section {
+    break-inside: avoid-page;
+    box-shadow: none !important;
+    background: #ffffff !important;
+    color: #0e2730 !important;
+  }
+}
+
+

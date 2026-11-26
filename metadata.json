@@ -1,0 +1,8 @@
+{
+  "name": "Remix Edmonton Curbside Parking Inventory",
+  "description": "Municipal GIS inventory of effective residential curbside parking spaces by Ward, Neighbourhood, Street, and Block using City of Edmonton Open Data feeds, statutory exclusion buffers, and dual 7.0m Design Standard",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
